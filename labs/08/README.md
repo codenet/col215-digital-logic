@@ -1,11 +1,10 @@
 # Building Memory
 
-In this lab we will use "real RAM/ROM" instead
-of using the registers as proxy in the previous lab.
+In this lab we will use "real RAM/ROM" instead of using the registers as in the previous lab.
 
 ## TODO 1: Create the ROM and the RAM in Vivado
 
-`computer.v` describes its memories as arrays of registers. On the FPGA we want real
+`computer.v` described its memories as arrays of registers. On the FPGA, we want real
 memory blocks instead.
 
 Each memory holds 32768 words of 16 bits: 15 address bits, like `pc` and
@@ -172,11 +171,6 @@ always @(posedge clk)
 > **Question 2:** Open the utilization report after implementation. How many
 > block RAM tiles do the ROM and the RAM use? How many LUTs would one 32K x 16
 > memory need if it were built from LUTs, given that a LUT holds 64 bits?
-
-The testbenches keep using the register-based memories: iverilog can't
-simulate Vivado IPs, and `tb_computer.v` loads a different program into
-every computer, which a ROM IP can't do. So keep a copy of the original
-`computer.v` if you want to run `make` again.
 
 ## TODO 3: Run it on the board
 
