@@ -7,10 +7,9 @@
 //   led[14:0]  LD14 (MSB) .. LD0 (LSB): pc, the address of the next instruction
 //   led[15]    LD15  the computer's clock
 //   7-segment  RAM[32767] (memory mapped, see computer.v), in hexadecimal
-//
-// The program in the ROM is the .coe file given to the rom32k IP (PROGRAM in
-// the Makefile).
-module top (
+module top #(
+    parameter ROM_FILE = "programs/Counter.hack"
+    ) (
     input         CLK,
     input         btnC,
     output [15:0] led,
@@ -27,7 +26,7 @@ module top (
     wire [0:15] ssd;
     wire [0:14] pc;
 
-    computer hack (
+    computer #(.ROM_FILE(ROM_FILE)) hack (
         .clk(cpu_clk),
         .reset(btnC),
         .ssd(ssd),

@@ -23,12 +23,12 @@ module tb_computer;
     reg reset = 1;
     always #5 clk = ~clk;
 
-    computer #(.ROM_FILE("programs/Add.hack"))   add   (.clk(clk), .reset(reset));
-    computer #(.ROM_FILE("programs/Max.hack"))   max   (.clk(clk), .reset(reset));
-    computer #(.ROM_FILE("programs/Sum.hack"))   sum   (.clk(clk), .reset(reset));
-    computer #(.ROM_FILE("programs/Mult.hack"))  mult  (.clk(clk), .reset(reset));
-    computer #(.ROM_FILE("programs/Fill.hack"))  fill  (.clk(clk), .reset(reset));
-    computer #(.ROM_FILE("programs/Jumps.hack")) jumps (.clk(clk), .reset(reset));
+    computer #(.ROM_FILE("programs/Add.hack"))     add     (.clk(clk), .reset(reset));
+    computer #(.ROM_FILE("programs/Max.hack"))     max     (.clk(clk), .reset(reset));
+    computer #(.ROM_FILE("programs/Sum.hack"))     sum     (.clk(clk), .reset(reset));
+    computer #(.ROM_FILE("programs/Mult.hack"))    mult    (.clk(clk), .reset(reset));
+    computer #(.ROM_FILE("programs/Fill.hack"))    fill    (.clk(clk), .reset(reset));
+    computer #(.ROM_FILE("programs/Jumps.hack"))   jumps   (.clk(clk), .reset(reset));
     computer #(.ROM_FILE("programs/Counter.hack")) counter (.clk(clk), .reset(reset));
 
     localparam CYCLES = 3000;   // enough for the longest run (Sum with n = 100)
